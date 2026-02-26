@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Custom Chess</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== MENU SCREEN ===== -->
+  <div id="screen-menu" class="screen active">
+    <div class="menu-bg"></div>
+    <div class="menu-content">
+      <div class="logo">
+        <div class="logo-icon">♛</div>
+        <h1 class="logo-title">CUSTOM<br>CHESS</h1>
+        <p class="logo-sub">2 PLAYER · LOCAL</p>
+      </div>
+      <div class="menu-buttons">
+        <button class="btn-mode" onclick="startGame('normal')">
+          <span class="btn-icon">♟</span>
+          <div class="btn-text">
+            <span class="btn-label">PLAY NORMAL</span>
+            <span class="btn-desc">8×8 · Classic Rules</span>
+          </div>
+        </button>
+        <button class="btn-mode" onclick="startGame('gawaras')">
+          <span class="btn-icon">♻</span>
+          <div class="btn-text">
+            <span class="btn-label">PLAY GA WARAS</span>
+            <span class="btn-desc">8×8 · Pieces Respawn!</span>
+          </div>
+        </button>
+        <button class="btn-mode" onclick="startGame('openworld')">
+          <span class="btn-icon">🌐</span>
+          <div class="btn-text">
+            <span class="btn-label">PLAY OPEN WORLD</span>
+            <span class="btn-desc">100×100 · Infinite Battle</span>
+          </div>
+        </button>
+        <button class="btn-mode" onclick="startGame('spektator')">
+          <span class="btn-icon">🙈</span>
+          <div class="btn-text">
+            <span class="btn-label">PLAY SPEKTATOR</span>
+            <span class="btn-desc">8×8 · Bidak musuh tersembunyi!</span>
+          </div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SPEKTATOR PASS SCREEN ===== -->
+  <div id="screen-reveal" class="screen">
+    <div class="reveal-content">
+      <div class="reveal-icon" id="reveal-icon">🙈</div>
+      <h2 class="reveal-title" id="reveal-title">GILIRAN PUTIH</h2>
+      <p class="reveal-sub" id="reveal-sub">Berikan HP ke <strong>Pemain Putih</strong></p>
+      <p class="reveal-hint">Tap tombol di bawah ketika sudah siap</p>
+      <button class="btn-reveal" id="btn-reveal" onclick="revealBoard()">👁 LIHAT BIDAK SAYA</button>
+    </div>
+  </div>
+
+  <!-- ===== GAME SCREEN ===== -->
+  <div id="screen-game" class="screen">
+
+    <!-- Header: turn indicator LEFT, mode label + back button RIGHT -->
+    <div class="game-header">
+      <div id="turn-indicator" class="turn-indicator">
+        <span id="turn-text">GILIRAN PUTIH ♔</span>
+      </div>
+      <div class="header-right">
+        <div id="mode-label" class="mode-label">NORMAL</div>
+        <button class="btn-back" onclick="backToMenu()">✕ MENU</button>
+      </div>
+    </div>
+
+    <!-- Check / Checkmate alert banner -->
+    <div id="check-alert" class="check-alert hidden">
+      <span id="check-alert-text">⚠ SKAK!</span>
+    </div>
+
+    <!-- Game body: for open world this becomes a flex row -->
+    <div id="game-body" class="game-body">
+
+      <!-- Open World D-pad sidebar (LEFT side) -->
+      <div id="ow-sidebar" class="ow-sidebar hidden">
+        <div class="ow-dpad">
+          <button class="dpad-btn" id="dpad-up"
+            ontouchstart="startScroll('up')" ontouchend="stopScroll()"
+            onmousedown="startScroll('up')" onmouseup="stopScroll()">▲</button>
+          <button class="dpad-btn" id="dpad-left"
+            ontouchstart="startScroll('left')" ontouchend="stopScroll()"
+            onmousedown="startScroll('left')" onmouseup="stopScroll()">◀</button>
+          <button class="dpad-btn dpad-center" onclick="centerCamera()">⊙</button>
+          <button class="dpad-btn" id="dpad-right"
+            ontouchstart="startScroll('right')" ontouchend="stopScroll()"
+            onmousedown="startScroll('right')" onmouseup="stopScroll()">▶</button>
+          <button class="dpad-btn" id="dpad-down"
+            ontouchstart="startScroll('down')" ontouchend="stopScroll()"
+            onmousedown="startScroll('down')" onmouseup="stopScroll()">▼</button>
+        </div>
+        <div class="ow-info"><span id="cam-pos">0,0</span></div>
+      </div>
+
+      <!-- Board fills remaining space -->
+      <div id="board-wrapper" class="board-wrapper">
+        <div id="board" class="board"></div>
+      </div>
+
+    </div><!-- /#game-body -->
+
+  </div>
+
+  <!-- ===== GAME OVER SCREEN ===== -->
+  <div id="screen-gameover" class="screen">
+    <div class="gameover-content">
+      <div class="gameover-icon" id="gameover-icon">♛</div>
+      <h2 class="gameover-title" id="gameover-title">WHITE WIN</h2>
+      <p class="gameover-sub" id="gameover-sub">Pemain Putih menang!</p>
+      <div class="gameover-buttons">
+        <button class="btn-action" onclick="playAgain()">PLAY AGAIN</button>
+        <button class="btn-action btn-secondary" onclick="backToMenu()">BACK TO MENU</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
